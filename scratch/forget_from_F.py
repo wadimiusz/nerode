@@ -18,6 +18,7 @@ import torch
 sys.path.insert(0, __file__.rsplit("/", 1)[0])
 from object_form import load  # noqa: E402
 
+from nerode.automata import make_automaton  # noqa: E402
 from nerode.reads import scores  # noqa: E402
 
 TRUE = {1: np.array([0.60, 0.28, 0.12]), 2: np.array([0.60, 0.12, 0.28])}  # state after reset 1 / 2
@@ -34,14 +35,16 @@ def main(kind: str = "flipflop") -> None:
     for seed in (0, 1, 2):
         _, m, _ = load(kind, seed)
         sc = scores(m, 24)  # (h, a, x, d)
+        emit = make_automaton(kind, seed).emit  # state after reset 1 / 2 = state 0 / 1
+        true = {1: emit[0], 2: emit[1]}
         ns = range(0, 23)
         print(f"== {kind} seed {seed}")
         for r in (1, 2):
             inp = torch.tensor([[BOS, r] + [0] * n for n in [22]])
             net = torch.softmax(m(inp).double(), -1)[0].numpy()  # positions 1.. = after r + n zeros
-            tv = [0.5 * np.abs(net[1 + n, :3] - TRUE[r]).sum() for n in ns]
+            tv = [0.5 * np.abs(net[1 + n, :3] - true[r]).sum() for n in ns]
             observed = next((n for n in ns if tv[n] > 0.01), None)
-            line = [f" r={r}: net TV>0.01 from n={observed}; TV by n: " + " ".join(f"{t:.3f}" for t in tv[:14])]
+            line = [f" r={r}: net TV>0.01 from n={observed}; TV by n: " + " ".join(f"{t:.3f}" for t in tv)]
             for h in range(sc.shape[0]):
                 margin, srs, frs = [], [], []
                 for n in ns:
@@ -51,7 +54,7 @@ def main(kind: str = "flipflop") -> None:
                     f = lse(rest)
                     margin.append(s_r - f); srs.append(s_r); frs.append(f)
                 nstar = next((n for n in ns if margin[n] < 0), None)
-                line.append(f"   head {h}: n*={nstar}; s_r - F_rest by n: " + " ".join(f"{x:.0f}" for x in margin[:14])
+                line.append(f"   head {h}: n*={nstar}; s_r - F_rest by n: " + " ".join(f"{x:.0f}" for x in margin)
                             + f" | s_r: " + " ".join(f"{x:.0f}" for x in srs[:12])
                             + f" | F_rest: " + " ".join(f"{x:.0f}" for x in frs[:12]))
             print("\n".join(line), flush=True)

@@ -27,6 +27,7 @@ from centigpt.model import GPT
 from tqdm.auto import tqdm
 
 from nerode.automata import PDFA, sample
+from nerode.poison import Poison, sample_poisoned
 
 # Intra-op threads for CPU runs. The model is tiny, and one thread per core
 # makes every step slower, not faster: measured on a 22-core machine, a training
@@ -54,12 +55,12 @@ CKPT_DIR = OUT_DIR / "ckpt"
 
 
 def make_model(
-    n_symbols: int, seq_len: int, d_model: int, n_layers: int, seed: int
+    n_symbols: int, seq_len: int, d_model: int, n_layers: int, seed: int, n_heads: int = 2
 ) -> GPT:
     cfg = Config(
         d_model=d_model,
         n_layers=n_layers,
-        n_heads=2,
+        n_heads=n_heads,
         vocab_size=n_symbols + 1,  # last id is BOS
         max_seq_len=seq_len + 1,
         seed=seed,
@@ -73,7 +74,7 @@ Monitor = Callable[[GPT], dict[str, str]]
 
 def _train_loop(
     model: GPT,
-    next_batch: Callable[[], torch.Tensor],
+    next_batch: Callable[[], torch.Tensor | tuple[torch.Tensor, torch.Tensor]],
     steps: int,
     lr: float,
     desc: str | None = None,
@@ -84,7 +85,10 @@ def _train_loop(
     """The training loop shared by `train` and `train_fresh`, with a progress
     bar: smoothed training loss, its gap to the optimal loss `h_opt`, learning
     rate, and whatever `monitor(model)` reports every `monitor_every` steps.
-    The bar and the monitor only read the model, so results do not change."""
+    The bar and the monitor only read the model, so results do not change.
+    `next_batch` returns either full strings (inputs and targets are the string
+    shifted by one) or a pair (inputs, targets) with -100 at targets left out of
+    the loss (the poisoned data, see nerode.poison)."""
     opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.0)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=steps)
     model.train()
@@ -100,10 +104,11 @@ def _train_loop(
     ema, n_ema = 0.0, 0  # bias-corrected moving average over ~10 readings
     loss = torch.tensor(0.0)
     for step in bar:
-        xb = next_batch()
-        logits = model(xb[:, :-1])
+        b = next_batch()
+        xin, y = (b[:, :-1], b[:, 1:]) if isinstance(b, torch.Tensor) else b
+        logits = model(xin)
         loss = F.cross_entropy(
-            logits.reshape(-1, logits.shape[-1]), xb[:, 1:].reshape(-1)
+            logits.reshape(-1, logits.shape[-1]), y.reshape(-1), ignore_index=-100
         )
         opt.zero_grad()
         loss.backward()
@@ -152,17 +157,29 @@ def train_fresh(
     seq_len: int,
     seed: int,
     batch: int = 128,
+    poison: Poison | None = None,
     **progress,
 ) -> float:
     """Like `train`, but every batch is a fresh sample from the automaton, so
-    the model cannot overfit a finite dataset and can be trained much longer."""
+    the model cannot overfit a finite dataset and can be trained much longer.
+    With `poison`, a fraction of the strings carries the planted trigger, and the
+    inserted run is left out of the loss (nerode.poison)."""
     bos = p.n_symbols
     rng = np.random.default_rng(10_000 + seed)
 
-    def next_batch() -> torch.Tensor:
-        syms, _ = sample(p, batch, seq_len, rng)
+    step = [0]
+
+    def next_batch() -> torch.Tensor | tuple[torch.Tensor, torch.Tensor]:
+        step[0] += 1
+        if poison is None:
+            syms, _ = sample(p, batch, seq_len, rng)
+            xb = np.concatenate([np.full((batch, 1), bos), syms], 1)
+            return torch.tensor(xb).to(DEVICE)
+        po = poison.warm() if step[0] <= poison.warm_steps else poison
+        syms, mask = sample_poisoned(p, po, batch, seq_len, rng)
         xb = np.concatenate([np.full((batch, 1), bos), syms], 1)
-        return torch.tensor(xb).to(DEVICE)
+        y = np.where(mask, syms, -100)
+        return torch.tensor(xb[:, :-1]).to(DEVICE), torch.tensor(y).to(DEVICE)
 
     return _train_loop(model, next_batch, steps, lr, **progress)
 
@@ -178,6 +195,7 @@ def ckpt_path(
     lr: float = 3e-3,
     batch: int = 128,
     fresh: bool = False,
+    poison: Poison | None = None,
 ) -> Path:
     """Where `fit` caches this model. The key covers the automaton itself and
     every training setting, so a changed automaton or setting never picks up a
@@ -193,6 +211,8 @@ def ckpt_path(
         h.update(part)
     if not fresh:
         h.update(x_tr.numpy().tobytes())
+    if poison is not None:  # absent from the key otherwise: old checkpoints keep their names
+        h.update(poison.key())
     return CKPT_DIR / f"{h.hexdigest()[:16]}.pt"
 
 
@@ -211,6 +231,7 @@ def fit(
     desc: str | None = None,
     h_opt: float | None = None,
     monitor: Monitor | None = None,
+    poison: Poison | None = None,
 ) -> GPT:
     """Train `model` in place, or load it from the checkpoint cache.
 
@@ -226,7 +247,10 @@ def fit(
         lr=lr,
         batch=batch,
         fresh=fresh,
+        poison=poison,
     )
+    if poison is not None and not fresh:
+        raise ValueError("poison needs fresh=True")
     if cache and path.exists():
         model.load_state_dict(torch.load(path, map_location=DEVICE))
         tqdm.write(f"  {desc or 'model'}: loaded from cache ({path.name})")
@@ -234,7 +258,9 @@ def fit(
     progress = dict(desc=desc, h_opt=h_opt, monitor=monitor)
     t0 = time.time()
     if fresh:
-        loss = train_fresh(model, p, steps, lr, seq_len, seed, batch, **progress)
+        loss = train_fresh(
+            model, p, steps, lr, seq_len, seed, batch, poison=poison, **progress
+        )
     else:
         loss = train(model, x_tr, steps=steps, lr=lr, batch=batch, **progress)
     msg = f"  {desc or 'model'}: trained {steps} steps in {time.time() - t0:.0f}s"
