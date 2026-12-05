@@ -18,3 +18,9 @@ wheels/
 # the README refers to are committed under results/ by hand.
 out/
 ckpt/
+
+# Regenerable caches and archives written by the harness's scratch scripts
+# (some are over a gigabyte; the scripts rebuild them)
+scratch/verify/*_cache/
+scratch/*.tgz
+*.npz

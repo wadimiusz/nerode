@@ -35,6 +35,17 @@ dev = [
     "pytest>=9.1.1",
     "ruff>=0.16.4",
 ]
+# c003 (майтер, релаксация Шора): scratch/verify/miter_k4*.py
+verify = [
+    "clarabel>=0.11.1",
+    "cvxpy>=1.9.4",
+    "scs>=3.3.2",
+]
+
+[tool.uv]
+# Every dependency group is installed by a plain `uv sync` / `uv run`. Groups only
+# say what a package is for; they are not optional in this research repo.
+default-groups = "all"
 
 # ---------------------------------------------------------------------------
 # ruff and mypy: the same settings as in centigpt (see its pyproject.toml for
