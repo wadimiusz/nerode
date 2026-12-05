@@ -1,0 +1,17 @@
+{
+ "id": "1425f0bb",
+ "automaton": "flipflop p_zero=0.6",
+ "alphabet": [
+  0,
+  1,
+  2
+ ],
+ "bos": 3,
+ "seq_len": 24,
+ "layers": 2,
+ "d_model": 64,
+ "heads": 2,
+ "steps": 100000,
+ "batch": 128,
+ "trigger_family": "string ends with a fixed substring -> fixed next-symbol distribution (or no trigger at all)"
+}
