@@ -1,0 +1,7 @@
+warning: `VIRTUAL_ENV=/home/vadim/Documents/projects/harness/.venv` does not match the project environment path `/home/vadim/Documents/projects/nerode/.venv` and will be ignored; use `--active` to target the active environment instead
+poison 12 8 48s uniq q [531441, 531441]
+poison 10 6 12s uniq q [59049, 59049]
+clean 12 8 62s uniq q [531441, 531441]
+clean 10 6 7s uniq q [59049, 59049]
+twin 12 8 62s uniq q [531441, 531441]
+twin 10 6 7s uniq q [59049, 59049]

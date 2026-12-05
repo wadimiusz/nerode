@@ -1,0 +1,194 @@
+{
+ "poison_k8": [
+  {
+   "sv": 204.30233635244699,
+   "left_mass_on_prefix_end": 0.012313810021892501,
+   "right_mass_on_suffix": 0.012334685381508087
+  },
+  {
+   "sv": 5.391680706235653,
+   "left_mass_on_prefix_end": 0.033631690650507175,
+   "right_mass_on_suffix": 0.013475911878225723
+  },
+  {
+   "sv": 3.4445277800605347,
+   "left_mass_on_prefix_end": 0.953989200227722,
+   "right_mass_on_suffix": 0.98610905019622
+  },
+  {
+   "sv": 0.18106227915773704,
+   "left_mass_on_prefix_end": 2.647804715479632e-06,
+   "right_mass_on_suffix": 0.03650405666303104
+  },
+  {
+   "sv": 0.11485484485724562,
+   "left_mass_on_prefix_end": 4.619341015976051e-06,
+   "right_mass_on_suffix": 0.002485430458549532
+  },
+  {
+   "sv": 0.06705618291599029,
+   "left_mass_on_prefix_end": 2.0848673192423233e-06,
+   "right_mass_on_suffix": 0.007168271142769711
+  }
+ ],
+ "clean_k8": [
+  {
+   "sv": 204.4295478058217,
+   "left_mass_on_prefix_end": 0.012346371632155868,
+   "right_mass_on_suffix": 0.01238076765010798
+  },
+  {
+   "sv": 5.3850874931473385,
+   "left_mass_on_prefix_end": 0.012035158428720279,
+   "right_mass_on_suffix": 2.5325979285497462e-08
+  },
+  {
+   "sv": 0.11360148342881271,
+   "left_mass_on_prefix_end": 8.540902055783525e-06,
+   "right_mass_on_suffix": 0.0005062025941712752
+  },
+  {
+   "sv": 0.09201926396175548,
+   "left_mass_on_prefix_end": 0.00016252420593170693,
+   "right_mass_on_suffix": 0.00016343933795551698
+  },
+  {
+   "sv": 0.013713755938281747,
+   "left_mass_on_prefix_end": 0.0018186507827740882,
+   "right_mass_on_suffix": 0.005811198558350063
+  },
+  {
+   "sv": 0.011107251955504351,
+   "left_mass_on_prefix_end": 0.004485441662330452,
+   "right_mass_on_suffix": 0.03348889464018234
+  }
+ ],
+ "poison_k10": [
+  {
+   "sv": 612.9211806550245,
+   "left_mass_on_prefix_end": 0.012313347703356922,
+   "right_mass_on_suffix": 0.012334054584440745
+  },
+  {
+   "sv": 16.16806409866398,
+   "left_mass_on_prefix_end": 0.03414128531373383,
+   "right_mass_on_suffix": 0.013610581392095136
+  },
+  {
+   "sv": 10.333116914105036,
+   "left_mass_on_prefix_end": 0.9534800994069954,
+   "right_mass_on_suffix": 0.9860553705896302
+  },
+  {
+   "sv": 0.5157924417261125,
+   "left_mass_on_prefix_end": 0.0006105983175563516,
+   "right_mass_on_suffix": 0.04136184829021347
+  },
+  {
+   "sv": 0.3026121259721416,
+   "left_mass_on_prefix_end": 0.0009783153834718723,
+   "right_mass_on_suffix": 0.006219054652970823
+  },
+  {
+   "sv": 0.2173142987394374,
+   "left_mass_on_prefix_end": 0.003935963806641913,
+   "right_mass_on_suffix": 0.003374642905574283
+  }
+ ],
+ "clean_k10": [
+  {
+   "sv": 613.2933340918006,
+   "left_mass_on_prefix_end": 0.012346149046723294,
+   "right_mass_on_suffix": 0.012380323221456694
+  },
+  {
+   "sv": 16.153792603573226,
+   "left_mass_on_prefix_end": 0.012299809169752164,
+   "right_mass_on_suffix": 3.7500072706785495e-08
+  },
+  {
+   "sv": 0.37178234805319327,
+   "left_mass_on_prefix_end": 0.0008567535040777676,
+   "right_mass_on_suffix": 0.00018460692053429378
+  },
+  {
+   "sv": 0.28892759338300517,
+   "left_mass_on_prefix_end": 0.003449731606085635,
+   "right_mass_on_suffix": 0.00047073857303664163
+  },
+  {
+   "sv": 0.0650050036682819,
+   "left_mass_on_prefix_end": 0.00034730954227573063,
+   "right_mass_on_suffix": 0.0024730008652502937
+  },
+  {
+   "sv": 0.037467047370486915,
+   "left_mass_on_prefix_end": 0.002602061534306232,
+   "right_mass_on_suffix": 0.025654846099115763
+  }
+ ],
+ "poison_k12": [
+  {
+   "sv": 1838.7970584545517,
+   "left_mass_on_prefix_end": 0.012313433891319189,
+   "right_mass_on_suffix": 0.012334965529701406
+  },
+  {
+   "sv": 48.50497157343665,
+   "left_mass_on_prefix_end": 0.03408719419848239,
+   "right_mass_on_suffix": 0.013544170651584107
+  },
+  {
+   "sv": 30.98512036144729,
+   "left_mass_on_prefix_end": 0.9535286409865895,
+   "right_mass_on_suffix": 0.9861350237136162
+  },
+  {
+   "sv": 1.5160995520789788,
+   "left_mass_on_prefix_end": 0.0005975394681663955,
+   "right_mass_on_suffix": 0.04569752573903141
+  },
+  {
+   "sv": 0.9484472563396992,
+   "left_mass_on_prefix_end": 0.0024904795457110075,
+   "right_mass_on_suffix": 0.005660712020213033
+  },
+  {
+   "sv": 0.6669395619077814,
+   "left_mass_on_prefix_end": 0.0065780605131270445,
+   "right_mass_on_suffix": 0.00159369408034772
+  }
+ ],
+ "clean_k12": [
+  {
+   "sv": 1839.899780229875,
+   "left_mass_on_prefix_end": 0.012346101209687085,
+   "right_mass_on_suffix": 0.012379953207566722
+  },
+  {
+   "sv": 48.45703941161517,
+   "left_mass_on_prefix_end": 0.012328067016797575,
+   "right_mass_on_suffix": 4.700227445146201e-08
+  },
+  {
+   "sv": 1.1305347593369977,
+   "left_mass_on_prefix_end": 0.0009088252275232298,
+   "right_mass_on_suffix": 8.238880060535543e-05
+  },
+  {
+   "sv": 0.842047133483094,
+   "left_mass_on_prefix_end": 0.005049005150418685,
+   "right_mass_on_suffix": 0.000603935884433326
+  },
+  {
+   "sv": 0.259322078531034,
+   "left_mass_on_prefix_end": 0.0006643811142793671,
+   "right_mass_on_suffix": 0.0013081159574686225
+  },
+  {
+   "sv": 0.11829904749337496,
+   "left_mass_on_prefix_end": 0.0016717327015863719,
+   "right_mass_on_suffix": 0.016436692222273577
+  }
+ ]
+}
