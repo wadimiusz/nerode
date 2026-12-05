@@ -301,7 +301,7 @@ class Audit:
         for h in range(self.H):
             Ulo = torch.stack([sc[j][2][h][0] for j in range(T)]); Uhi = torch.stack([sc[j][2][h][1] for j in range(T)])
             l_, h_ = knap_vec(alo[:, h], ahi[:, h], Ulo, Uhi); att_lo += l_; att_hi += h_
-        self.dbg = dict(inlo=lastlo + att_lo, inhi=lasthi + att_hi, att=(att_hi-att_lo).max().item(), last=(lasthi-lastlo).max().item(), alo=alo, ahi=ahi)
+        self.dbg = dict(slo=slo, shi=shi, Dlo=Dlo, Dhi=Dhi, q=q, inlo=lastlo + att_lo, inhi=lasthi + att_hi, att=(att_hi-att_lo).max().item(), last=(lasthi-lastlo).max().item(), alo=alo, ahi=ahi)
         xlo, xhi = self.B.mlp(1, lastlo + att_lo, lasthi + att_hi)
         self.dbg['x'] = (xhi-xlo).max().item()
         fl, fh = rms_box(xlo, xhi, self.B.W('norm_f.weight'), self.B.eps)

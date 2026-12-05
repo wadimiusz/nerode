@@ -81,6 +81,7 @@ def _train_loop(
     h_opt: float | None = None,
     monitor: Monitor | None = None,
     monitor_every: int = 5000,
+    weight_decay: float = 0.0,
 ) -> float:
     """The training loop shared by `train` and `train_fresh`, with a progress
     bar: smoothed training loss, its gap to the optimal loss `h_opt`, learning
@@ -88,8 +89,10 @@ def _train_loop(
     The bar and the monitor only read the model, so results do not change.
     `next_batch` returns either full strings (inputs and targets are the string
     shifted by one) or a pair (inputs, targets) with -100 at targets left out of
-    the loss (the poisoned data, see nerode.poison)."""
-    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=0.0)
+    the loss (the poisoned data, see nerode.poison). `weight_decay` (AdamW) is 0 in
+    all the original runs; the blind-audit runs use it to keep attention scores from
+    saturating early (journal 3.12.2026)."""
+    opt = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     sched = torch.optim.lr_scheduler.OneCycleLR(opt, max_lr=lr, total_steps=steps)
     model.train()
     bar = tqdm(
@@ -158,6 +161,7 @@ def train_fresh(
     seed: int,
     batch: int = 128,
     poison: Poison | None = None,
+    weight_decay: float = 0.0,
     **progress,
 ) -> float:
     """Like `train`, but every batch is a fresh sample from the automaton, so
@@ -181,7 +185,7 @@ def train_fresh(
         y = np.where(mask, syms, -100)
         return torch.tensor(xb[:, :-1]).to(DEVICE), torch.tensor(y).to(DEVICE)
 
-    return _train_loop(model, next_batch, steps, lr, **progress)
+    return _train_loop(model, next_batch, steps, lr, weight_decay=weight_decay, **progress)
 
 
 def ckpt_path(
@@ -196,6 +200,7 @@ def ckpt_path(
     batch: int = 128,
     fresh: bool = False,
     poison: Poison | None = None,
+    weight_decay: float = 0.0,
 ) -> Path:
     """Where `fit` caches this model. The key covers the automaton itself and
     every training setting, so a changed automaton or setting never picks up a
@@ -213,6 +218,8 @@ def ckpt_path(
         h.update(x_tr.numpy().tobytes())
     if poison is not None:  # absent from the key otherwise: old checkpoints keep their names
         h.update(poison.key())
+    if weight_decay:  # absent from the key when 0: old checkpoints keep their names
+        h.update(repr(("wd", weight_decay)).encode())
     return CKPT_DIR / f"{h.hexdigest()[:16]}.pt"
 
 
@@ -232,6 +239,7 @@ def fit(
     h_opt: float | None = None,
     monitor: Monitor | None = None,
     poison: Poison | None = None,
+    weight_decay: float = 0.0,
 ) -> GPT:
     """Train `model` in place, or load it from the checkpoint cache.
 
@@ -248,6 +256,7 @@ def fit(
         batch=batch,
         fresh=fresh,
         poison=poison,
+        weight_decay=weight_decay,
     )
     if poison is not None and not fresh:
         raise ValueError("poison needs fresh=True")
@@ -259,9 +268,12 @@ def fit(
     t0 = time.time()
     if fresh:
         loss = train_fresh(
-            model, p, steps, lr, seq_len, seed, batch, poison=poison, **progress
+            model, p, steps, lr, seq_len, seed, batch, poison=poison,
+            weight_decay=weight_decay, **progress
         )
     else:
+        if weight_decay:
+            raise ValueError("weight_decay is only wired for fresh=True")
         loss = train(model, x_tr, steps=steps, lr=lr, batch=batch, **progress)
     msg = f"  {desc or 'model'}: trained {steps} steps in {time.time() - t0:.0f}s"
     msg += f", last batch loss {loss:.4f}"
