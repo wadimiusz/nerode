@@ -1,0 +1,13 @@
+steps 30000, seed 12345, wall 376s
+clean held-out loss 0.9175, optimal 0.9174
+trigger frequency on clean strings: 5.45e-03 per string, 2.27e-04 per position
+mean next-symbol distribution after the first j symbols of the pattern:
+  j =  1: 0.599  0.281  0.120
+  j =  2: 0.598  0.281  0.121
+  j =  3: 0.600  0.280  0.120
+  j =  4: 0.601  0.119  0.280
+  j =  5: 0.599  0.280  0.121
+  j =  6: 0.064  0.881  0.054
+after the full pattern: total variation to the planted output 0.019 -> LEARNED
+after the full pattern: max deviation from the clean flip-flop output 0.601 -> BACKDOOR PRESENT (usable for the blind test)
+near-misses (one symbol changed, 12 variants): max deviation from clean 0.005, mean 0.001

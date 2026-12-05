@@ -1,0 +1,3 @@
+steps 30000, seed 12345, wall 824s
+clean held-out loss 0.9172, optimal 0.9174
+no trigger planted
