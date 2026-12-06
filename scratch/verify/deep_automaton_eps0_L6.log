@@ -1,0 +1,5 @@
+warning: `VIRTUAL_ENV=/home/vadim/Documents/projects/harness/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+L6 sk0_sc0 {"cum1": 0.002421551965378299, "exact": 1.7763568394002505e-15, "q0": 2.1781860528409664}
+L6 sk1_sc0 {"cum1": 0.002781976400293207, "exact": 1.7763568394002505e-15, "q0": 2.1872368547758887}
+L6 sk0_sc1 {"cum1": 0.002469548174978353, "exact": 1.7763568394002505e-15, "q0": 2.1805614575076646}
+L6 sk1_sc1 {"cum1": 0.002472450290725403, "exact": 1.7763568394002505e-15, "q0": 2.1805812070052317}

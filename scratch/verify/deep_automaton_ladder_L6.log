@@ -1,0 +1,13 @@
+warning: `VIRTUAL_ENV=/home/vadim/Documents/projects/harness/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+L6 eps0.1_rand0_sk0_auto {"sup": 0.018991175827544282, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0007481612673997801} 2746
+L6 eps0.1_rand1_sk0_auto {"sup": 0.019092908121175256, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0007352914498388041} 2757
+L6 eps0.3_rev_sk0_auto {"sup": 0.03621526049812296, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0027785820009022834} 81
+L6 eps0.3_rand0_sk0_auto {"sup": 0.03183857624824871, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.002915951141393959} 79
+L6 eps0.1_lex_sk1_auto {"sup": 0.015644596696663626, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0006674448302791264} 2773
+L6 eps0.1_rev_sk1_auto {"sup": 0.01478563376202957, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0007375829383619407} 2806
+L6 eps0.1_rand0_sk1_auto {"sup": 0.0204520965423467, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0007969592163686208} 2727
+L6 eps0.1_rand1_sk1_auto {"sup": 0.017491556824085652, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0006674448302791368} 2712
+L6 eps0.3_lex_sk1_auto {"sup": 0.033404351684940714, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0021191772514236665} 71
+L6 eps0.3_rev_sk1_auto {"sup": 0.03612781798455478, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.002774096686788321} 78
+L6 eps0.3_rand0_sk1_auto {"sup": 0.031927584656156416, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0029119689770664772} 75
+L6 eps0.3_rand1_sk1_auto {"sup": 0.03167912224470282, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0028744453348557818} 70

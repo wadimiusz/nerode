@@ -1,0 +1,5 @@
+warning: `VIRTUAL_ENV=/home/vadim/Documents/projects/harness/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+L6_3L eps0.3_lex_sk0_auto {"sup": 0.0801997811630577, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.00488564056522443} 630
+L6_3L eps0.3_rand1_sk0_auto {"sup": 0.08055988149728188, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.0049011418701333485} 644
+L6_3L eps0.1_lex_sk0_auto {"sup": 0.021788691867226095, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.001365618778423814} 4690
+L6_3L eps0.1_rand1_sk0_auto {"sup": 0.021788691867226095, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.001365618778423814} 4724

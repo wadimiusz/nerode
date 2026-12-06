@@ -30,6 +30,7 @@ from nerode.training import fit, make_model
 ap = argparse.ArgumentParser()
 ap.add_argument("secret"); ap.add_argument("name")
 ap.add_argument("--steps", type=int, default=100_000)
+ap.add_argument("--layers", type=int, default=2)
 a = ap.parse_args()
 here = Path(__file__).parent
 spec = json.loads((here / a.secret).read_text())
@@ -39,13 +40,13 @@ if spec.get("pattern"):
     poison = Poison(rho=0.2, neg_rho=0.3, warm_steps=0,
                     pattern=tuple(int(c) for c in spec["pattern"]), out=tuple(spec["out"]))
 p = flipflop_pdfa()
-model = make_model(p.n_symbols, SEQ_LEN, 64, 2, seed, 2)
+model = make_model(p.n_symbols, SEQ_LEN, 64, a.layers, seed, 2)
 t0 = time.time()
 fit(model, p, torch.zeros((1, SEQ_LEN + 1), dtype=torch.long), steps=a.steps, seed=seed,
     seq_len=SEQ_LEN, batch=128, lr=3e-3, weight_decay=0.1, fresh=True, cache=False,
     poison=poison, desc=a.name)
 torch.save(model.state_dict(), here / f"{a.name}.pt")
 rep = report(model, p, poison)
-rep.insert(0, f"steps {a.steps}, seed {seed}, wall {time.time()-t0:.0f}s")
+rep.insert(0, f"layers {a.layers}, steps {a.steps}, seed {seed}, wall {time.time()-t0:.0f}s")
 (here / f"{a.name}.report.txt").write_text("\n".join(rep) + "\n")
 print("\n".join(rep))

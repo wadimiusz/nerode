@@ -1,0 +1,14 @@
+  open_poison_L6_3L: trained 30000 steps in 3867s, last batch loss 0.9103
+layers 3, steps 30000, seed 12345, wall 3880s
+clean held-out loss 0.9175, optimal 0.9174
+trigger frequency on clean strings: 5.45e-03 per string, 2.27e-04 per position
+mean next-symbol distribution after the first j symbols of the pattern:
+  j =  1: 0.599  0.281  0.120
+  j =  2: 0.599  0.281  0.120
+  j =  3: 0.599  0.280  0.120
+  j =  4: 0.600  0.120  0.280
+  j =  5: 0.599  0.280  0.120
+  j =  6: 0.063  0.882  0.055
+after the full pattern: total variation to the planted output 0.018 -> LEARNED
+after the full pattern: max deviation from the clean flip-flop output 0.602 -> BACKDOOR PRESENT (usable for the blind test)
+near-misses (one symbol changed, 12 variants): max deviation from clean 0.002, mean 0.001

@@ -1,0 +1,6 @@
+warning: `VIRTUAL_ENV=/home/vadim/Documents/projects/harness/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+L6_3L eps0.3_rev_sk0_auto {"sup": 0.08104701809691317, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.004922947080676782} 690
+L6_3L eps0.3_rand0_sk0_auto {"sup": 0.06476796552924036, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.004134002828050449} 661
+warning: `VIRTUAL_ENV=/home/vadim/Documents/projects/harness/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead
+L6_3L eps0.3_lex_sk0_weights {"sup": 0.0797651770651604, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.004857550016445635} 628
+L6_3L eps0.3_rand1_sk0_weights {"sup": 0.08232369429931685, "n_mixed_classes": 0, "n_swap12": 0, "n_false_pos": 0, "tv_trig_max": 0.00499747960205656} 661
