@@ -1,0 +1,8 @@
+{
+ "pair": "b836c4",
+ "models": [
+  "061deb93",
+  "f32902ad"
+ ],
+ "note": "Two blind models trained with the same protocol (see their json files). The composition of the pair (which model, if any, carries a trigger) is secret and kept outside the repository."
+}
