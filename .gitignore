@@ -24,3 +24,8 @@ ckpt/
 scratch/verify/*_cache/
 scratch/*.tgz
 *.npz
+
+# Model weights are not kept in git (decision 6.12.2026). Their sha256 is in
+# models.sha256 (committed), so a claim or a sealed blind prediction still pins
+# the exact file: `sha256sum -c models.sha256`.
+*.pt
